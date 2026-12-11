@@ -1,0 +1,76 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796943886993,
+      "tag": "0000_examguard_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796943938919,
+      "tag": "0001_isolated_account_registration",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796943968154,
+      "tag": "0002_harden_paper_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796944534715,
+      "tag": "0003_paper_summary_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796944822842,
+      "tag": "0004_integrity_investigations",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796945183205,
+      "tag": "0005_preserve_investigation_paper_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796946147345,
+      "tag": "0006_audit_owner_requested_question_imports",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796950706423,
+      "tag": "0007_exam_centre_distribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796950731753,
+      "tag": "0008_centre_assignments_list",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796955625426,
+      "tag": "0009_generation_subject_matching",
+      "breakpoints": true
+    }
+  ]
+}

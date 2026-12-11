@@ -1,0 +1,6 @@
+CREATE FUNCTION public.paper_admin(_paper uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM papers WHERE id=_paper AND public.institution_access(institution_id,ARRAY['institution_admin']::public.app_role[])) $$;
+REVOKE ALL ON FUNCTION public.paper_admin(uuid) FROM PUBLIC,anon; GRANT EXECUTE ON FUNCTION public.paper_admin(uuid) TO authenticated;
+ALTER POLICY trustees_read ON public.paper_trustees USING(user_id=(select auth.uid()) OR public.paper_admin(paper_id));
+CREATE FUNCTION public.guard_initial_release() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.scheduled_at IS NOT NULL OR NEW.version<>1 THEN RAISE EXCEPTION 'New papers must start at version one without a release schedule'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER guard_initial_release BEFORE INSERT ON public.papers FOR EACH ROW EXECUTE FUNCTION public.guard_initial_release();
+REVOKE ALL ON FUNCTION public.guard_initial_release() FROM PUBLIC,anon,authenticated;

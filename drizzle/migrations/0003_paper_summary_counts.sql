@@ -1,0 +1,1 @@
+ALTER TABLE public.papers ADD COLUMN question_count integer GENERATED ALWAYS AS (jsonb_array_length(content)) STORED;
